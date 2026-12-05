@@ -1,0 +1,6 @@
+src/
+installer/build*/
+installer/dist*/
+installer/payload.zip
+installer/*.spec
+_installtest/
