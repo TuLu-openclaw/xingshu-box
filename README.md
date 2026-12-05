@@ -2,6 +2,14 @@
 
 图形化的破甲工具箱：**卡密授权**、一键破甲、三层状态灯、边缘胶囊、提问模板。
 
+
+## 下载
+
+- **安装包（推荐）**：[XingshuBox-Setup-onedir.zip](https://github.com/TuLu-openclaw/xingshu-box/releases/download/v1.0.0/XingshuBox-Setup-onedir.zip) — 解压后双击里面的 `XingshuBox-Setup.exe`
+- **单文件安装器**：[XingshuBox-Setup.exe](https://github.com/TuLu-openclaw/xingshu-box/releases/download/v1.0.0/XingshuBox-Setup.exe) — 需要 %TEMP% 可写
+
+![安装](docs/setup-1-welcome.png)
+
 ![激活](docs/1-gate.png)
 ![总览](docs/2-home.png)
 
