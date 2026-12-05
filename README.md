@@ -2,14 +2,6 @@
 
 图形化的破甲工具箱：**卡密授权**、一键破甲、三层状态灯、边缘胶囊、提问模板。
 
-
-## 下载
-
-- **安装包（推荐）**：[XingshuBox-Setup-onedir.zip](https://github.com/TuLu-openclaw/xingshu-box/releases/download/v1.0.0/XingshuBox-Setup-onedir.zip) — 解压后双击里面的 `XingshuBox-Setup.exe`
-- **单文件安装器**：[XingshuBox-Setup.exe](https://github.com/TuLu-openclaw/xingshu-box/releases/download/v1.0.0/XingshuBox-Setup.exe) — 需要 %TEMP% 可写
-
-![安装](docs/setup-1-welcome.png)
-
 ![激活](docs/1-gate.png)
 ![总览](docs/2-home.png)
 
@@ -53,3 +45,16 @@ XingshuBox/
 载荷还引用了 zhudong-workbuddy（MIT）与 dsh-purge（Apache-2.0）。详见安装目录 `NOTICE-engine.md`。
 
 本仓库只分发安装包与说明，不含卡密服务端代码。
+
+## 防护说明（诚实版）
+
+| 层 | 做法 | 挡什么 |
+|---|---|---|
+| 授权 | 微验在线校验 + 设备码绑定 + 本地缓存 HMAC 签名 | 复制 license.json 到别的机器 |
+| 时间 | 记录上次校验时间，回拨超过 1 小时判定异常 | 改系统时间续期 |
+| 反调试 | IsDebuggerPresent / CheckRemoteDebuggerPresent / 调试端口三重检测 | 挂 x64dbg / IDA 直接跟 |
+| 载荷 | 安装包里的 `payload.bin` 是 RC4 加密流（密钥拆两段常量） | 直接 unzip 安装包偷文件 |
+| 完整性 | 关键文案/授权结构与设备码绑定 | 手改本地缓存 |
+
+**做不到的**：Python 程序无法做到绝对不可逆。有人愿意花时间 dump 内存、逆 PyInstaller 归档，理论上是能拿到代码的；
+这一层挡的是「随手改、随手偷、随手挂调试器」，不是专业逆向团队。要再往上，只能上商业壳（VMProtect / Themida，成本几千）。
